@@ -59,6 +59,21 @@ function fc_enqueue_assets() {
 		true
 	);
 
+	wp_enqueue_style(
+		'fc-catalog-style',
+		FC_THEME_URI . '/assets/css/catalog.css',
+		array( 'fc-main-style' ),
+		FC_THEME_VERSION
+	);
+
+	wp_enqueue_script(
+		'fc-catalog-script',
+		FC_THEME_URI . '/assets/js/catalog.js',
+		array( 'fc-main-script' ),
+		FC_THEME_VERSION,
+		true
+	);
+
 	wp_localize_script(
 		'fc-main-script',
 		'fcConfig',
@@ -111,3 +126,4 @@ function fc_render_logo( $variant = 'dark' ) {
 require_once FC_THEME_DIR . '/inc/post-types.php';
 require_once FC_THEME_DIR . '/inc/meta-boxes.php';
 require_once FC_THEME_DIR . '/inc/seeder.php';
+require_once FC_THEME_DIR . '/inc/ajax-catalog.php';
