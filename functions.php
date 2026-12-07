@@ -106,3 +106,8 @@ function fc_render_logo( $variant = 'dark' ) {
 	</span>
 	<?php
 }
+
+// Muat modul backend tema (CPT, Meta Box, & Auto-Seeder)
+require_once FC_THEME_DIR . '/inc/post-types.php';
+require_once FC_THEME_DIR . '/inc/meta-boxes.php';
+require_once FC_THEME_DIR . '/inc/seeder.php';
