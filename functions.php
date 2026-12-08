@@ -74,6 +74,23 @@ function fc_enqueue_assets() {
 		true
 	);
 
+	if ( is_singular( 'pelatihan' ) ) {
+		wp_enqueue_style(
+			'fc-detail-style',
+			FC_THEME_URI . '/assets/css/detail.css',
+			array( 'fc-main-style', 'fc-catalog-style' ),
+			FC_THEME_VERSION
+		);
+
+		wp_enqueue_script(
+			'fc-detail-script',
+			FC_THEME_URI . '/assets/js/detail.js',
+			array( 'fc-main-script' ),
+			FC_THEME_VERSION,
+			true
+		);
+	}
+
 	wp_localize_script(
 		'fc-main-script',
 		'fcConfig',
@@ -127,3 +144,4 @@ require_once FC_THEME_DIR . '/inc/post-types.php';
 require_once FC_THEME_DIR . '/inc/meta-boxes.php';
 require_once FC_THEME_DIR . '/inc/seeder.php';
 require_once FC_THEME_DIR . '/inc/ajax-catalog.php';
+require_once FC_THEME_DIR . '/inc/ajax-forms.php';
