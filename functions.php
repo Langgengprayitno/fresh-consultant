@@ -9,14 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FC_THEME_VERSION', '1.0.0' );
+define( 'FC_THEME_VERSION', '1.0.1' );
 define( 'FC_THEME_DIR', get_template_directory() );
 define( 'FC_THEME_URI', get_template_directory_uri() );
 
 /**
  * Setup dukungan fitur bawaan WordPress.
  */
-function fc_theme_setup() {
+function fc_theme_setup(): void {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support(
@@ -34,9 +34,9 @@ function fc_theme_setup() {
 add_action( 'after_setup_theme', 'fc_theme_setup' );
 
 /**
- * Memuat Google Fonts, stylesheet utama, dan script utama.
+ * Memuat Google Fonts, stylesheet modular, dan script per halaman.
  */
-function fc_enqueue_assets() {
+function fc_enqueue_assets(): void {
 	wp_enqueue_style(
 		'fc-google-fonts',
 		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
@@ -51,19 +51,19 @@ function fc_enqueue_assets() {
 		FC_THEME_VERSION
 	);
 
+	wp_enqueue_style(
+		'fc-catalog-style',
+		FC_THEME_URI . '/assets/css/catalog.css',
+		array( 'fc-main-style' ),
+		FC_THEME_VERSION
+	);
+
 	wp_enqueue_script(
 		'fc-main-script',
 		FC_THEME_URI . '/assets/js/main.js',
 		array(),
 		FC_THEME_VERSION,
 		true
-	);
-
-	wp_enqueue_style(
-		'fc-catalog-style',
-		FC_THEME_URI . '/assets/css/catalog.css',
-		array( 'fc-main-style' ),
-		FC_THEME_VERSION
 	);
 
 	wp_enqueue_script(
@@ -91,6 +91,23 @@ function fc_enqueue_assets() {
 		);
 	}
 
+	if ( is_page( array( 'pendaftaran-pelatihan', 'pendaftaran' ) ) || is_page_template( 'page-pendaftaran.php' ) ) {
+		wp_enqueue_style(
+			'fc-registration-style',
+			FC_THEME_URI . '/assets/css/registration.css',
+			array( 'fc-main-style' ),
+			FC_THEME_VERSION
+		);
+
+		wp_enqueue_script(
+			'fc-registration-script',
+			FC_THEME_URI . '/assets/js/registration.js',
+			array( 'fc-main-script' ),
+			FC_THEME_VERSION,
+			true
+		);
+	}
+
 	wp_localize_script(
 		'fc-main-script',
 		'fcConfig',
@@ -106,25 +123,25 @@ add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
 /**
  * Menentukan apakah halaman aktif menggunakan header transparan di atas hero gelap.
  */
-function fc_is_transparent_header() {
+function fc_is_transparent_header(): bool {
 	return is_front_page() || is_home() || is_post_type_archive( 'pelatihan' );
 }
 
 /**
- * Mengambil URL halaman Pendaftaran Pelatihan (fallback ke slug /pendaftaran-pelatihan/).
+ * Mengambil URL halaman Pendaftaran Pelatihan.
  */
-function fc_get_registration_url() {
-	$page = get_page_by_path( 'pendaftaran-pelatihan' );
+function fc_get_registration_url(): string {
+	$page = get_page_by_path( 'pendaftaran-pelatihan' ) ?: get_page_by_path( 'pendaftaran' );
 	if ( $page ) {
-		return get_permalink( $page->ID );
+		return (string) get_permalink( $page->ID );
 	}
 	return home_url( '/pendaftaran-pelatihan/' );
 }
 
 /**
- * Render logo SVG FRESH Consultant (varian 'light' untuk background gelap, 'dark' untuk header putih).
+ * Render logo SVG FRESH Consultant.
  */
-function fc_render_logo( $variant = 'dark' ) {
+function fc_render_logo( string $variant = 'dark' ): void {
 	$text_color = ( 'light' === $variant ) ? '#FFFFFF' : '#1851A8';
 	$arc_color  = ( 'light' === $variant ) ? 'rgba(255,255,255,0.65)' : '#2563EB';
 	?>
@@ -139,7 +156,7 @@ function fc_render_logo( $variant = 'dark' ) {
 	<?php
 }
 
-// Muat modul backend tema (CPT, Meta Box, & Auto-Seeder)
+// Muat modul backend & AJAX tema
 require_once FC_THEME_DIR . '/inc/post-types.php';
 require_once FC_THEME_DIR . '/inc/meta-boxes.php';
 require_once FC_THEME_DIR . '/inc/seeder.php';

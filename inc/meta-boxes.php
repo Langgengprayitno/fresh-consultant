@@ -24,7 +24,7 @@ add_action( 'add_meta_boxes', 'fc_add_pelatihan_meta_boxes' );
 /**
  * Render form meta box di WP Admin.
  */
-function fc_render_pelatihan_meta_box( $post ) {
+function fc_render_pelatihan_meta_box( WP_Post $post ): void {
 	wp_nonce_field( 'fc_save_pelatihan_meta', 'fc_pelatihan_meta_nonce' );
 
 	$fields = array(
@@ -107,7 +107,7 @@ function fc_render_pelatihan_meta_box( $post ) {
 /**
  * Menyimpan data meta box saat post pelatihan disimpan.
  */
-function fc_save_pelatihan_meta( $post_id ) {
+function fc_save_pelatihan_meta( int $post_id ): void {
 	if ( ! isset( $_POST['fc_pelatihan_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fc_pelatihan_meta_nonce'] ) ), 'fc_save_pelatihan_meta' ) ) {
 		return;
 	}
